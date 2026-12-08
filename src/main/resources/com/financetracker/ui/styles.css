@@ -1,0 +1,42 @@
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: derive(-fx-box-border, 20%);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14 10 14;
+    -fx-spacing: 2;
+}
+
+.card-title {
+    -fx-text-fill: gray;
+}
+
+.card-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.income {
+    -fx-text-fill: #1a7f37;
+}
+
+.expense {
+    -fx-text-fill: #cf222e;
+}
+
+.negative {
+    -fx-text-fill: #cf222e;
+}
+
+.positive {
+    -fx-text-fill: #1a7f37;
+}
+
+.status {
+    -fx-text-fill: gray;
+}

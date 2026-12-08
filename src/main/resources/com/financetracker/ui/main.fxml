@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.financetracker.ui.MainController" prefWidth="1150" prefHeight="720">
+
+    <top>
+        <VBox spacing="12" styleClass="header">
+            <padding>
+                <Insets top="14" right="16" bottom="14" left="16"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="FinanceTracker" styleClass="title"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Label text="Periodo"/>
+                <ComboBox fx:id="periodBox" prefWidth="140"/>
+                <Button text="Importar CSV" onAction="#onImport"/>
+                <Button text="Exportar CSV" onAction="#onExport"/>
+            </HBox>
+            <HBox spacing="14">
+                <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="Ingresos" styleClass="card-title"/>
+                    <Label fx:id="incomeLabel" styleClass="card-value, income"/>
+                </VBox>
+                <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="Gastos" styleClass="card-title"/>
+                    <Label fx:id="expenseLabel" styleClass="card-value, expense"/>
+                </VBox>
+                <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="Balance" styleClass="card-title"/>
+                    <Label fx:id="balanceLabel" styleClass="card-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="0" right="8" bottom="16" left="16"/>
+            </padding>
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130" prefWidth="140"/>
+                    <ColumnConstraints minWidth="100" prefWidth="110"/>
+                    <ColumnConstraints minWidth="140" prefWidth="160"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="120"/>
+                    <ColumnConstraints minWidth="90" prefWidth="100"/>
+                    <ColumnConstraints minWidth="80" prefWidth="90"/>
+                </columnConstraints>
+                <DatePicker fx:id="datePicker" maxWidth="Infinity" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="typeBox" maxWidth="Infinity" GridPane.columnIndex="1"/>
+                <ComboBox fx:id="categoryBox" editable="true" promptText="Categoría" maxWidth="Infinity"
+                          GridPane.columnIndex="2"/>
+                <TextField fx:id="descriptionField" promptText="Descripción" GridPane.columnIndex="3"/>
+                <TextField fx:id="amountField" promptText="Importe" GridPane.columnIndex="4"/>
+                <Button text="Añadir" defaultButton="true" maxWidth="Infinity" onAction="#onAdd"
+                        GridPane.columnIndex="5"/>
+            </GridPane>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8">
+                <Button text="Borrar seleccionado" onAction="#onDelete"/>
+                <Label fx:id="statusLabel" styleClass="status"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="8" prefWidth="420">
+            <padding>
+                <Insets top="0" right="16" bottom="16" left="8"/>
+            </padding>
+            <PieChart fx:id="pieChart" title="Gastos por categoría" legendVisible="true" labelsVisible="false"
+                      VBox.vgrow="ALWAYS"/>
+            <BarChart fx:id="barChart" title="Ingresos y gastos por mes" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+    </right>
+</BorderPane>
