@@ -37,6 +37,19 @@
     -fx-text-fill: #1a7f37;
 }
 
+/* Gráfico de barras: ingresos en verde y gastos en rojo, como en el resto de la app */
+.bar-chart .default-color0.chart-bar,
+.bar-chart .default-color0.chart-legend-item-symbol {
+    -fx-bar-fill: #1a7f37;
+    -fx-background-color: #1a7f37;
+}
+
+.bar-chart .default-color1.chart-bar,
+.bar-chart .default-color1.chart-legend-item-symbol {
+    -fx-bar-fill: #cf222e;
+    -fx-background-color: #cf222e;
+}
+
 .status {
     -fx-text-fill: gray;
 }

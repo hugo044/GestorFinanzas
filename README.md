@@ -1,8 +1,15 @@
 # FinanceTracker
 
+[![CI](https://github.com/hugo044/finance-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo044/finance-tracker/actions/workflows/ci.yml)
+![Java 21](https://img.shields.io/badge/Java-21-orange)
+![JavaFX 21](https://img.shields.io/badge/JavaFX-21-blue)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+
 Aplicación de escritorio para controlar las finanzas personales, hecha como proyecto de **DAM** (Desarrollo de Aplicaciones Multiplataforma) con **Java 21**, **JavaFX 21** (FXML) y **SQLite** mediante JDBC puro.
 
 Funciona sin servidor ni instalación de base de datos: los datos se guardan en un único fichero local.
+
+![Pantalla principal de FinanceTracker](docs/screenshots/main.png)
 
 ## Funcionalidad
 
@@ -60,9 +67,25 @@ src/main/resources/com/financetracker/ui/
 
 Patrón **DAO** para aislar el acceso a datos, lógica de cálculo en servicios sin dependencias de JavaFX (por eso se prueba sin interfaz) y vista en FXML con un único controlador.
 
+## Regenerar la captura del README
+
+La captura se genera con una herramienta de desarrollo (`src/test/.../ScreenshotTool`) que carga `samples/demo.csv` en una base en memoria y guarda la ventana como PNG:
+
+```bash
+mvn -q test-compile dependency:build-classpath -Dmdep.outputFile=target/cp.txt
+java -cp "target/classes:target/test-classes:$(cat target/cp.txt)" \
+  com.financetracker.tools.ScreenshotTool samples/demo.csv docs/screenshots/main.png
+```
+
+(En Windows el separador del classpath es `;` en lugar de `:`.)
+
 ## Posibles mejoras
 
 - Edición de movimientos existentes y presupuestos mensuales por categoría.
 - Movimientos recurrentes.
 - Empaquetado con `jpackage` para distribuir un instalador.
 - Migraciones de esquema con Flyway.
+
+## Licencia
+
+[MIT](LICENSE)
