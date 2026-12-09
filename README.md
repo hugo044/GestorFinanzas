@@ -1,6 +1,6 @@
-# FinanceTracker
+# GestorFinanzas
 
-[![CI](https://github.com/hugo044/finance-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo044/finance-tracker/actions/workflows/ci.yml)
+[![CI](https://github.com/hugo044/GestorFinanzas/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo044/GestorFinanzas/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![JavaFX 21](https://img.shields.io/badge/JavaFX-21-blue)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
